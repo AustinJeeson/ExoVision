@@ -1,0 +1,188 @@
+/* --- Theme variables --- */
+:root {
+  --bg: #0f1724;
+  --card: #0b1220;
+  --muted: #9aa4b2;
+  --accent: #60a5fa;
+  --accent-2: #7c3aed;
+  --success: #10b981;
+  --danger: #ef4444;
+  --glass: rgba(255, 255, 255, 0.04);
+  --radius-md: 10px;
+  --shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  --mono: ui-monospace, "Roboto Mono", Menlo, Monaco, "Segoe UI Mono", monospace;
+}
+
+/* --- Base layout --- */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: linear-gradient(180deg, var(--bg) 0%, #071024 100%);
+  color: #e6eef8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 850px;
+}
+
+/* --- Headings --- */
+h1 {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+p {
+  color: var(--muted);
+}
+
+/* --- Form styling --- */
+form {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.2s ease;
+}
+
+form:hover {
+  box-shadow: 0 10px 40px rgba(2,6,23,0.8);
+}
+
+/* --- Labels and inputs --- */
+label {
+  font-size: 14px;
+  color: #cbd5e1;
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: block;
+}
+
+input.form-control {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input.form-control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(96,165,250,0.2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --- Submit button --- */
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: white;
+  padding: 12px;
+  box-shadow: 0 8px 25px rgba(96,165,250,0.15);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(96,165,250,0.25);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* --- Result box --- */
+.alert {
+  border-radius: 10px;
+  background: rgba(16,185,129,0.1);
+  border: 1px solid rgba(16,185,129,0.2);
+  color: var(--success);
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+/* --- Small utilities --- */
+.text-info {
+  color: var(--accent) !important;
+}
+
+.text-secondary {
+  color: var(--muted) !important;
+}
+
+.shadow-lg {
+  box-shadow: 0 8px 40px rgba(2,6,23,0.6) !important;
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.4);
+}
+
+.result-card {
+    background: #20232a;
+    color: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.input-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.input-table th, .input-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+.input-table th {
+    background-color: #2d2f36;
+    color: #fff;
+}
+
+.prediction {
+    color: #00ff99;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #61dafb;
+    color: #000;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #21a1f1;
+}
+
+/* --- Responsive tweaks --- */
+@media (max-width: 768px) {
+  form {
+    padding: 18px;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+}

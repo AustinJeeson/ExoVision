@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EXOVISION - Prediction Result</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Play:wght@700&family=Orbitron:wght@500&family=Rajdhani:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Roboto Mono', monospace;
+      background: url('https://media.istockphoto.com/id/178149253/photo/deep-space-background.jpg?s=612x612&w=0&k=20&c=w1hb2H1C-blV918LoG9mGB02nJY6cLJpR5Szfg7sLqE=') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Title */
+    .title {
+      font-family: 'Play', sans-serif;
+      font-size: 4rem;
+      margin: 20px 0 0 30px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+
+    /* Main container: left + right */
+    .main-container {
+      display: flex;
+      flex: 1;
+      padding: 40px;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    /* Left side: prediction */
+    .left-panel {
+      flex: 1;
+      min-width: 300px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .subheading {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .prediction {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .prediction-badge {
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 1.5rem;
+      display: inline-block;
+    }
+
+    .badge-confirmed { background: #10b981; color: white; }
+    .badge-candidate { background: #fbbf24; color: black; }
+    .badge-false { background: #ef4444; color: white; }
+    .badge-other { background: #6b7280; color: white; }
+
+    .left-panel button {
+      font-family: 'Exo 2', sans-serif;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      background: #45a29e;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .left-panel button:hover {
+      background: #66fcf1;
+      color: #0b0c10;
+    }
+
+    /* Right side: input features */
+    .right-panel {
+      flex: 1;
+      min-width: 300px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 15px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    .right-panel h2 {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    table th, table td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    table th {
+      font-weight: bold;
+      font-size: 1rem;
+      color: #c5c6c7;
+    }
+
+    table td {
+      font-weight: normal;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .main-container { flex-direction: column; gap: 20px; }
+      .left-panel, .right-panel { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Title -->
+  <div class="title">EXOVISION</div>
+
+  <!-- Main content -->
+  <div class="main-container">
+
+    <!-- Left panel -->
+    <div class="left-panel">
+      <div class="subheading">Prediction Result</div>
+      <div class="prediction">
+        {% if prediction %}
+          {% set pred_lower = prediction.lower() %}
+          {% if 'confirmed' in pred_lower %}
+            <span class="prediction-badge badge-confirmed">{{ prediction }}</span>
+          {% elif 'candidate' in pred_lower %}
+            <span class="prediction-badge badge-candidate">{{ prediction }}</span>
+          {% elif 'false' in pred_lower %}
+            <span class="prediction-badge badge-false">{{ prediction }}</span>
+          {% else %}
+            <span class="prediction-badge badge-other">{{ prediction }}</span>
+          {% endif %}
+        {% else %}
+          <span class="prediction-badge badge-other">No Prediction</span>
+        {% endif %}
+      </div>
+      <form action="{{ url_for('index') }}" method="get">
+        <button type="submit">Predict Another Planet</button>
+      </form>
+    </div>
+
+    <!-- Right panel -->
+    <div class="right-panel">
+      <h2>Input Features</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for feature, value in inputs.items() %}
+          <tr>
+            <td>{{ feature.replace('_', ' ').replace('.', ' ').title() }}</td>
+            <td>{{ value }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</body>
+</html>
